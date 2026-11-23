@@ -1,0 +1,17 @@
+{
+  "name": "armenian-voice-token-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Issues short-lived speech tokens to attested copies of the Armenian Voice app.",
+  "main": "src/functions/http.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.1",
+    "@azure/functions": "^4.7.0",
+    "@azure/identity": "^4.10.0",
+    "@google/genai": "^1.30.0"
+  }
+}

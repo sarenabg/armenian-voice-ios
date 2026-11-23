@@ -1,0 +1,744 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0155C8C1B483A75A5E4F073E /* AppIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E41956F99BCB5227FD62ECB /* AppIdentifiers.swift */; };
+		0427E81CF1459B722B425E06 /* ElevenLabsSpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B905171F3FF356677E60975 /* ElevenLabsSpeechProvider.swift */; };
+		04A2CCCE86A7D07C062710DF /* ElevenLabsSpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B905171F3FF356677E60975 /* ElevenLabsSpeechProvider.swift */; };
+		09E1896E2B46F805AADB52E3 /* DictationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6740EDB916A96A417CBC2B /* DictationClient.swift */; };
+		0CADB91B9DFBBBC93174C9B2 /* KeyboardLayouts.json in Resources */ = {isa = PBXBuildFile; fileRef = C7B5233BEE37A84B12E64C7C /* KeyboardLayouts.json */; };
+		0E55C47CEB442A51CA1A7607 /* DarwinNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AC27D2B2B66E467B1C947D /* DarwinNotifier.swift */; };
+		0FBB88B20513910A77D2CA81 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE475474C863910286E660F2 /* KeyboardViewController.swift */; };
+		100C14DF189EF093A7931CB7 /* ArmenianVoiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4502ACF5B4BD5351FB496FA /* ArmenianVoiceApp.swift */; };
+		29E5F29562E322290BAB9CF4 /* SpeechRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 685C39333A9E94ECE5B54DAD /* SpeechRouter.swift */; };
+		2AAD5392A4EC0CE1B698D4CD /* AppAttestTokenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FC8BFEA73FE534336040D3 /* AppAttestTokenProvider.swift */; };
+		3482B6AF6FEA76F0335E148F /* MockSpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC4B8B149D43D9A6A86F824 /* MockSpeechProvider.swift */; };
+		3E77F46F9880320C6B2216C9 /* DictationIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D78A2A0ED26FDCB0C098C2E /* DictationIPC.swift */; };
+		44A3A55F0557DBF6F4C06A5B /* DarwinNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AC27D2B2B66E467B1C947D /* DarwinNotifier.swift */; };
+		4690028E64806BBE5AF82155 /* DictationPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61BBEEDC6B1F1FF5CBC8A495 /* DictationPanelView.swift */; };
+		4D41A1835AA078097A942017 /* SpeechTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D7ED80CEE9B3672381E8B3 /* SpeechTransport.swift */; };
+		4E6881EBD0B5B55A78D11AB2 /* KeyCapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C0CCD9C665A4D4FDFB6233 /* KeyCapView.swift */; };
+		529AE1F6787B3B4FC68B2400 /* LiveTextWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29525304640A040269FD2946 /* LiveTextWriter.swift */; };
+		59652FFDD78F19C1BB13F68D /* ArmenianVoiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB38543BA7C5760283EF647C /* ArmenianVoiceTests.swift */; };
+		5DF8469CA1FB350768C899B2 /* ArmenianVoiceKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FCA5D2999523B3DB76E4D8D2 /* ArmenianVoiceKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5E8C196C4BAA52C95C45C75D /* SpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185CCAA3ADF8017C988208FE /* SpeechProvider.swift */; };
+		5ED58D449A60D370ADEB5E72 /* DarwinNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AC27D2B2B66E467B1C947D /* DarwinNotifier.swift */; };
+		5F88C0E92A2E201039646414 /* FinalTranscriptFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 355964E5761BAE7A9C58F847 /* FinalTranscriptFilter.swift */; };
+		65DB4B0F14F3CBAEE835608B /* KeyboardLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48E2DBD8966231D6C98C1A2A /* KeyboardLayout.swift */; };
+		681EE51976112C5AC8D83743 /* AppAttestTokenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FC8BFEA73FE534336040D3 /* AppAttestTokenProvider.swift */; };
+		6EDA8651936FE59B81239417 /* DictationHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D83CF8BA8F653FB4AB9CA5C /* DictationHost.swift */; };
+		715D614370803491D491C924 /* LiveTextWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29525304640A040269FD2946 /* LiveTextWriter.swift */; };
+		740BB213A81D06234B734213 /* KeyboardTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 971D5B229EA5A3D6C284D19F /* KeyboardTheme.swift */; };
+		7EE8BC26CAF7A1B63530BD2F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8805BD918A948A0FD045D0D3 /* Assets.xcassets */; };
+		9783B223F11C195F6E1D8723 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CDC69DD58FDCE1342A9C86 /* KeyboardView.swift */; };
+		A06569552CBC37C7A5749E16 /* KeyboardLayouts.json in Resources */ = {isa = PBXBuildFile; fileRef = C7B5233BEE37A84B12E64C7C /* KeyboardLayouts.json */; };
+		AD0D54297C11FEB568807380 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68DBEE76F7344B043B4AB153 /* DesignSystem.swift */; };
+		BD28A05FD9402D2D024E64FE /* FinalTranscriptFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 355964E5761BAE7A9C58F847 /* FinalTranscriptFilter.swift */; };
+		BFCD29CB438136C2292870CE /* AudioSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B803FC166E850F77E291A314 /* AudioSource.swift */; };
+		C0406049126AAA2C2009F614 /* SpeechTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D7ED80CEE9B3672381E8B3 /* SpeechTransport.swift */; };
+		C25D7505DAD0668A46A2CFCD /* SpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185CCAA3ADF8017C988208FE /* SpeechProvider.swift */; };
+		C62F0CEDDB92786A7444735A /* AppIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E41956F99BCB5227FD62ECB /* AppIdentifiers.swift */; };
+		C991C7C8BFF38B875B92F8AE /* KeyPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2491EEB6890CE72A87A8D1A1 /* KeyPopupView.swift */; };
+		CA8064EA0090CA6DD5A38C22 /* LiveTextWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29525304640A040269FD2946 /* LiveTextWriter.swift */; };
+		CC8DC399D6A74329BC14314B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F13B32DBDCFF7234CC48C1 /* HomeView.swift */; };
+		CF61107F7996B995C86746BB /* DictationIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D78A2A0ED26FDCB0C098C2E /* DictationIPC.swift */; };
+		D08C63076F21187D6ED813AE /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F224BB89B4DCD36EC9C47B8 /* OnboardingView.swift */; };
+		D75EDC90E58FADD8003A9388 /* DictationIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D78A2A0ED26FDCB0C098C2E /* DictationIPC.swift */; };
+		DB653B2C7049347F5CF8213F /* MockSpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC4B8B149D43D9A6A86F824 /* MockSpeechProvider.swift */; };
+		DFEBF63A53D307FAB18C035E /* AppIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E41956F99BCB5227FD62ECB /* AppIdentifiers.swift */; };
+		E1E6406EA5EF8E2C54861B77 /* SpeechRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 685C39333A9E94ECE5B54DAD /* SpeechRouter.swift */; };
+		E8D817779D8ECB9B5498CE0E /* GeminiSpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F21CCAE5646911614085DBF /* GeminiSpeechProvider.swift */; };
+		E954D3DDB92C6A7B05F532EA /* DictationBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D13E4C344FE17F64EC1D4EB /* DictationBarView.swift */; };
+		F55710AA8E20707A06DF5BD5 /* GeminiSpeechProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F21CCAE5646911614085DBF /* GeminiSpeechProvider.swift */; };
+		FB8B6B211B175AE7219146D8 /* KeyboardLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48E2DBD8966231D6C98C1A2A /* KeyboardLayout.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7BC09BBD3A9DEB475DAD45FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7239E3FFB66B8DECE069093C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A646F62808049C2F80B936A1;
+			remoteInfo = ArmenianVoiceKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F0EEB1044C300445A10BB6D0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5DF8469CA1FB350768C899B2 /* ArmenianVoiceKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0E6740EDB916A96A417CBC2B /* DictationClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationClient.swift; sourceTree = "<group>"; };
+		185CCAA3ADF8017C988208FE /* SpeechProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechProvider.swift; sourceTree = "<group>"; };
+		190318A2C70AFBF8458EE32B /* ArmenianVoiceKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ArmenianVoiceKeyboard.entitlements; sourceTree = "<group>"; };
+		1E647A38CF026E065A5C48FF /* ArmenianVoice.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ArmenianVoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2491EEB6890CE72A87A8D1A1 /* KeyPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyPopupView.swift; sourceTree = "<group>"; };
+		28C0CCD9C665A4D4FDFB6233 /* KeyCapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCapView.swift; sourceTree = "<group>"; };
+		29525304640A040269FD2946 /* LiveTextWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTextWriter.swift; sourceTree = "<group>"; };
+		2D13E4C344FE17F64EC1D4EB /* DictationBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationBarView.swift; sourceTree = "<group>"; };
+		2D78A2A0ED26FDCB0C098C2E /* DictationIPC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationIPC.swift; sourceTree = "<group>"; };
+		2D83CF8BA8F653FB4AB9CA5C /* DictationHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationHost.swift; sourceTree = "<group>"; };
+		34AC27D2B2B66E467B1C947D /* DarwinNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DarwinNotifier.swift; sourceTree = "<group>"; };
+		355964E5761BAE7A9C58F847 /* FinalTranscriptFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalTranscriptFilter.swift; sourceTree = "<group>"; };
+		3E41956F99BCB5227FD62ECB /* AppIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIdentifiers.swift; sourceTree = "<group>"; };
+		4138D07736D96859C2B2CC7E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		48E2DBD8966231D6C98C1A2A /* KeyboardLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLayout.swift; sourceTree = "<group>"; };
+		4F224BB89B4DCD36EC9C47B8 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		61BBEEDC6B1F1FF5CBC8A495 /* DictationPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationPanelView.swift; sourceTree = "<group>"; };
+		685C39333A9E94ECE5B54DAD /* SpeechRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRouter.swift; sourceTree = "<group>"; };
+		68DBEE76F7344B043B4AB153 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		6F21CCAE5646911614085DBF /* GeminiSpeechProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiSpeechProvider.swift; sourceTree = "<group>"; };
+		7B80A4899613D769DB5420A0 /* ArmenianVoice.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ArmenianVoice.entitlements; sourceTree = "<group>"; };
+		7B905171F3FF356677E60975 /* ElevenLabsSpeechProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevenLabsSpeechProvider.swift; sourceTree = "<group>"; };
+		8805BD918A948A0FD045D0D3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		92D7ED80CEE9B3672381E8B3 /* SpeechTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechTransport.swift; sourceTree = "<group>"; };
+		95F13B32DBDCFF7234CC48C1 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		971D5B229EA5A3D6C284D19F /* KeyboardTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardTheme.swift; sourceTree = "<group>"; };
+		9964045CCB34C1649F2EAA4B /* ArmenianVoiceTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ArmenianVoiceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1FC8BFEA73FE534336040D3 /* AppAttestTokenProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAttestTokenProvider.swift; sourceTree = "<group>"; };
+		AB38543BA7C5760283EF647C /* ArmenianVoiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmenianVoiceTests.swift; sourceTree = "<group>"; };
+		B803FC166E850F77E291A314 /* AudioSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSource.swift; sourceTree = "<group>"; };
+		C5A3B26B337D53A1C7C4C8DB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C7B5233BEE37A84B12E64C7C /* KeyboardLayouts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = KeyboardLayouts.json; sourceTree = "<group>"; };
+		CBC4B8B149D43D9A6A86F824 /* MockSpeechProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSpeechProvider.swift; sourceTree = "<group>"; };
+		D5CDC69DD58FDCE1342A9C86 /* KeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardView.swift; sourceTree = "<group>"; };
+		EE475474C863910286E660F2 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		F4502ACF5B4BD5351FB496FA /* ArmenianVoiceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmenianVoiceApp.swift; sourceTree = "<group>"; };
+		FCA5D2999523B3DB76E4D8D2 /* ArmenianVoiceKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ArmenianVoiceKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		007612FF82FCC46345270BCF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				68DBEE76F7344B043B4AB153 /* DesignSystem.swift */,
+				95F13B32DBDCFF7234CC48C1 /* HomeView.swift */,
+				4F224BB89B4DCD36EC9C47B8 /* OnboardingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		11ABBC3FE96F53DA78CEA17F /* Speech */ = {
+			isa = PBXGroup;
+			children = (
+				A1FC8BFEA73FE534336040D3 /* AppAttestTokenProvider.swift */,
+				7B905171F3FF356677E60975 /* ElevenLabsSpeechProvider.swift */,
+				355964E5761BAE7A9C58F847 /* FinalTranscriptFilter.swift */,
+				6F21CCAE5646911614085DBF /* GeminiSpeechProvider.swift */,
+				CBC4B8B149D43D9A6A86F824 /* MockSpeechProvider.swift */,
+				185CCAA3ADF8017C988208FE /* SpeechProvider.swift */,
+				685C39333A9E94ECE5B54DAD /* SpeechRouter.swift */,
+				92D7ED80CEE9B3672381E8B3 /* SpeechTransport.swift */,
+			);
+			path = Speech;
+			sourceTree = "<group>";
+		};
+		22D5D62D02721BA98C00BD20 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3E41956F99BCB5227FD62ECB /* AppIdentifiers.swift */,
+				34AC27D2B2B66E467B1C947D /* DarwinNotifier.swift */,
+				2D78A2A0ED26FDCB0C098C2E /* DictationIPC.swift */,
+				29525304640A040269FD2946 /* LiveTextWriter.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		627CC6D595FD0F6F2F797D75 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7B80A4899613D769DB5420A0 /* ArmenianVoice.entitlements */,
+				F4502ACF5B4BD5351FB496FA /* ArmenianVoiceApp.swift */,
+				8805BD918A948A0FD045D0D3 /* Assets.xcassets */,
+				C5A3B26B337D53A1C7C4C8DB /* Info.plist */,
+				C9654EB52486D6C2993C11A1 /* Audio */,
+				6DEFF96D3BB9F96CC221AD9B /* Dictation */,
+				11ABBC3FE96F53DA78CEA17F /* Speech */,
+				007612FF82FCC46345270BCF /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6DEFF96D3BB9F96CC221AD9B /* Dictation */ = {
+			isa = PBXGroup;
+			children = (
+				2D83CF8BA8F653FB4AB9CA5C /* DictationHost.swift */,
+			);
+			path = Dictation;
+			sourceTree = "<group>";
+		};
+		7676296C47F501F8750F0B99 /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				48E2DBD8966231D6C98C1A2A /* KeyboardLayout.swift */,
+				C7B5233BEE37A84B12E64C7C /* KeyboardLayouts.json */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		80F32E13DD42FF572B615CD0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2D13E4C344FE17F64EC1D4EB /* DictationBarView.swift */,
+				61BBEEDC6B1F1FF5CBC8A495 /* DictationPanelView.swift */,
+				971D5B229EA5A3D6C284D19F /* KeyboardTheme.swift */,
+				D5CDC69DD58FDCE1342A9C86 /* KeyboardView.swift */,
+				28C0CCD9C665A4D4FDFB6233 /* KeyCapView.swift */,
+				2491EEB6890CE72A87A8D1A1 /* KeyPopupView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		84898DBE2630EC6C85B991B7 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AB38543BA7C5760283EF647C /* ArmenianVoiceTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		876C8110ACF75A0BE32D4210 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				190318A2C70AFBF8458EE32B /* ArmenianVoiceKeyboard.entitlements */,
+				0E6740EDB916A96A417CBC2B /* DictationClient.swift */,
+				4138D07736D96859C2B2CC7E /* Info.plist */,
+				EE475474C863910286E660F2 /* KeyboardViewController.swift */,
+				7676296C47F501F8750F0B99 /* Layout */,
+				80F32E13DD42FF572B615CD0 /* Views */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		B38474680CC7EBDF601CF53D = {
+			isa = PBXGroup;
+			children = (
+				627CC6D595FD0F6F2F797D75 /* App */,
+				876C8110ACF75A0BE32D4210 /* Keyboard */,
+				22D5D62D02721BA98C00BD20 /* Shared */,
+				84898DBE2630EC6C85B991B7 /* Tests */,
+				F13BECCCC15A8E84A0FAD620 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C9654EB52486D6C2993C11A1 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				B803FC166E850F77E291A314 /* AudioSource.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		F13BECCCC15A8E84A0FAD620 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1E647A38CF026E065A5C48FF /* ArmenianVoice.app */,
+				FCA5D2999523B3DB76E4D8D2 /* ArmenianVoiceKeyboard.appex */,
+				9964045CCB34C1649F2EAA4B /* ArmenianVoiceTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9F82B64A4F08457B063197B5 /* ArmenianVoice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 127A8981970C60C490A94819 /* Build configuration list for PBXNativeTarget "ArmenianVoice" */;
+			buildPhases = (
+				FC41BEDFBFB3DFB82897FB4D /* Sources */,
+				9B94830D8084A1479DFFBE6F /* Resources */,
+				F0EEB1044C300445A10BB6D0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0F4102C2CBD846095654058C /* PBXTargetDependency */,
+			);
+			name = ArmenianVoice;
+			packageProductDependencies = (
+			);
+			productName = ArmenianVoice;
+			productReference = 1E647A38CF026E065A5C48FF /* ArmenianVoice.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A646F62808049C2F80B936A1 /* ArmenianVoiceKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6A79D805AE47488E22407C2 /* Build configuration list for PBXNativeTarget "ArmenianVoiceKeyboard" */;
+			buildPhases = (
+				C847FFCC94F7A55501340CBE /* Sources */,
+				955CDBD41B991644D8DFF361 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ArmenianVoiceKeyboard;
+			packageProductDependencies = (
+			);
+			productName = ArmenianVoiceKeyboard;
+			productReference = FCA5D2999523B3DB76E4D8D2 /* ArmenianVoiceKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C7C06B13B53036C09487F8AC /* ArmenianVoiceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0C76138F7864642B2B62E85 /* Build configuration list for PBXNativeTarget "ArmenianVoiceTests" */;
+			buildPhases = (
+				B28BEB9F3239753FB9D3370D /* Sources */,
+				1C1CC0BC8849EBF7AD52DCDB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ArmenianVoiceTests;
+			packageProductDependencies = (
+			);
+			productName = ArmenianVoiceTests;
+			productReference = 9964045CCB34C1649F2EAA4B /* ArmenianVoiceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7239E3FFB66B8DECE069093C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					9F82B64A4F08457B063197B5 = {
+						DevelopmentTeam = C59ZF7H754;
+						ProvisioningStyle = Automatic;
+					};
+					A646F62808049C2F80B936A1 = {
+						DevelopmentTeam = C59ZF7H754;
+						ProvisioningStyle = Automatic;
+					};
+					C7C06B13B53036C09487F8AC = {
+						DevelopmentTeam = C59ZF7H754;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7C41C7E92C263C55DA1A5E40 /* Build configuration list for PBXProject "ArmenianVoice" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B38474680CC7EBDF601CF53D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9F82B64A4F08457B063197B5 /* ArmenianVoice */,
+				A646F62808049C2F80B936A1 /* ArmenianVoiceKeyboard */,
+				C7C06B13B53036C09487F8AC /* ArmenianVoiceTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1C1CC0BC8849EBF7AD52DCDB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A06569552CBC37C7A5749E16 /* KeyboardLayouts.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		955CDBD41B991644D8DFF361 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CADB91B9DFBBBC93174C9B2 /* KeyboardLayouts.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B94830D8084A1479DFFBE6F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EE8BC26CAF7A1B63530BD2F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B28BEB9F3239753FB9D3370D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				681EE51976112C5AC8D83743 /* AppAttestTokenProvider.swift in Sources */,
+				C62F0CEDDB92786A7444735A /* AppIdentifiers.swift in Sources */,
+				59652FFDD78F19C1BB13F68D /* ArmenianVoiceTests.swift in Sources */,
+				0E55C47CEB442A51CA1A7607 /* DarwinNotifier.swift in Sources */,
+				3E77F46F9880320C6B2216C9 /* DictationIPC.swift in Sources */,
+				04A2CCCE86A7D07C062710DF /* ElevenLabsSpeechProvider.swift in Sources */,
+				5F88C0E92A2E201039646414 /* FinalTranscriptFilter.swift in Sources */,
+				F55710AA8E20707A06DF5BD5 /* GeminiSpeechProvider.swift in Sources */,
+				65DB4B0F14F3CBAEE835608B /* KeyboardLayout.swift in Sources */,
+				715D614370803491D491C924 /* LiveTextWriter.swift in Sources */,
+				DB653B2C7049347F5CF8213F /* MockSpeechProvider.swift in Sources */,
+				5E8C196C4BAA52C95C45C75D /* SpeechProvider.swift in Sources */,
+				29E5F29562E322290BAB9CF4 /* SpeechRouter.swift in Sources */,
+				C0406049126AAA2C2009F614 /* SpeechTransport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C847FFCC94F7A55501340CBE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0155C8C1B483A75A5E4F073E /* AppIdentifiers.swift in Sources */,
+				5ED58D449A60D370ADEB5E72 /* DarwinNotifier.swift in Sources */,
+				E954D3DDB92C6A7B05F532EA /* DictationBarView.swift in Sources */,
+				09E1896E2B46F805AADB52E3 /* DictationClient.swift in Sources */,
+				CF61107F7996B995C86746BB /* DictationIPC.swift in Sources */,
+				4690028E64806BBE5AF82155 /* DictationPanelView.swift in Sources */,
+				4E6881EBD0B5B55A78D11AB2 /* KeyCapView.swift in Sources */,
+				C991C7C8BFF38B875B92F8AE /* KeyPopupView.swift in Sources */,
+				FB8B6B211B175AE7219146D8 /* KeyboardLayout.swift in Sources */,
+				740BB213A81D06234B734213 /* KeyboardTheme.swift in Sources */,
+				9783B223F11C195F6E1D8723 /* KeyboardView.swift in Sources */,
+				0FBB88B20513910A77D2CA81 /* KeyboardViewController.swift in Sources */,
+				CA8064EA0090CA6DD5A38C22 /* LiveTextWriter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC41BEDFBFB3DFB82897FB4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2AAD5392A4EC0CE1B698D4CD /* AppAttestTokenProvider.swift in Sources */,
+				DFEBF63A53D307FAB18C035E /* AppIdentifiers.swift in Sources */,
+				100C14DF189EF093A7931CB7 /* ArmenianVoiceApp.swift in Sources */,
+				BFCD29CB438136C2292870CE /* AudioSource.swift in Sources */,
+				44A3A55F0557DBF6F4C06A5B /* DarwinNotifier.swift in Sources */,
+				AD0D54297C11FEB568807380 /* DesignSystem.swift in Sources */,
+				6EDA8651936FE59B81239417 /* DictationHost.swift in Sources */,
+				D75EDC90E58FADD8003A9388 /* DictationIPC.swift in Sources */,
+				0427E81CF1459B722B425E06 /* ElevenLabsSpeechProvider.swift in Sources */,
+				BD28A05FD9402D2D024E64FE /* FinalTranscriptFilter.swift in Sources */,
+				E8D817779D8ECB9B5498CE0E /* GeminiSpeechProvider.swift in Sources */,
+				CC8DC399D6A74329BC14314B /* HomeView.swift in Sources */,
+				529AE1F6787B3B4FC68B2400 /* LiveTextWriter.swift in Sources */,
+				3482B6AF6FEA76F0335E148F /* MockSpeechProvider.swift in Sources */,
+				D08C63076F21187D6ED813AE /* OnboardingView.swift in Sources */,
+				C25D7505DAD0668A46A2CFCD /* SpeechProvider.swift in Sources */,
+				E1E6406EA5EF8E2C54861B77 /* SpeechRouter.swift in Sources */,
+				4D41A1835AA078097A942017 /* SpeechTransport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0F4102C2CBD846095654058C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A646F62808049C2F80B936A1 /* ArmenianVoiceKeyboard */;
+			targetProxy = 7BC09BBD3A9DEB475DAD45FC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2635F18F6FBDC84FCBFF9EF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = C59ZF7H754;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SPEECH_TOKEN_SERVICE_URL = "https://func-armenian-voice-f7499d.azurewebsites.net";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3B04F68453F2614A6FFF22A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = C59ZF7H754;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SPEECH_TOKEN_SERVICE_URL = "https://func-armenian-voice-f7499d.azurewebsites.net";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		3C6EDA8BE0D665CDFAA2804D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/ArmenianVoice.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sarenabgaryan.armenianvoice;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		518892E14911CE12D14E0084 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sarenabgaryan.armenianvoice.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5E237B134C2B6749AC93E193 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/ArmenianVoice.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sarenabgaryan.armenianvoice;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		68C70719BE047B7B2DDD8FE3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sarenabgaryan.armenianvoice.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7B4A0AB50E98F910D9F7B238 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/ArmenianVoiceKeyboard.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sarenabgaryan.armenianvoice.keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F720693D4EDF4DE8D0FB3FF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/ArmenianVoiceKeyboard.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sarenabgaryan.armenianvoice.keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		127A8981970C60C490A94819 /* Build configuration list for PBXNativeTarget "ArmenianVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C6EDA8BE0D665CDFAA2804D /* Debug */,
+				5E237B134C2B6749AC93E193 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7C41C7E92C263C55DA1A5E40 /* Build configuration list for PBXProject "ArmenianVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2635F18F6FBDC84FCBFF9EF5 /* Debug */,
+				3B04F68453F2614A6FFF22A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0C76138F7864642B2B62E85 /* Build configuration list for PBXNativeTarget "ArmenianVoiceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				518892E14911CE12D14E0084 /* Debug */,
+				68C70719BE047B7B2DDD8FE3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6A79D805AE47488E22407C2 /* Build configuration list for PBXNativeTarget "ArmenianVoiceKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F720693D4EDF4DE8D0FB3FF9 /* Debug */,
+				7B4A0AB50E98F910D9F7B238 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7239E3FFB66B8DECE069093C /* Project object */;
+}

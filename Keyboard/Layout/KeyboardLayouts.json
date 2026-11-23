@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "name": "Eastern Armenian Phonetic",
+  "basedOn": "Microsoft Armenian Phonetic (KBDARMPH), adapted to four iPhone letter rows",
+  "notes": "A plain string is a character key. Its Shift form comes from Unicode uppercase. Use an object with output/shifted/caps to override it. Width is in key units. 'flex' fills the rest of the row. '@letters' means the last used letter page.",
+  "defaultLetters": "armenian",
+  "letterPages": ["armenian", "english"],
+  "pages": {
+    "armenian": {
+      "spaceLabel": "բացատ",
+      "rows": [
+        ["է", "թ", "փ", "ձ", "ջ", { "output": "և", "shifted": "Եվ", "caps": "ԵՎ" }, "ր", "չ", "ճ", "ժ", "ծ"],
+        ["ք", "ո", "ե", "ռ", "տ", "ը", "ւ", "ի", "օ", "պ", "խ"],
+        ["ա", "ս", "դ", "ֆ", "գ", "հ", "յ", "կ", "լ", "շ"],
+        [
+          { "type": "shift", "width": 2 },
+          "զ", "ղ", "ց", "վ", "բ", "ն", "մ",
+          { "type": "delete", "width": 2 }
+        ],
+        [
+          { "type": "page", "to": "symbols", "label": "123", "width": 1.3 },
+          { "type": "page", "to": "english", "label": "ABC", "width": 1.3 },
+          { "type": "globe", "width": 1.1 },
+          { "type": "space", "flex": true },
+          { "output": "։", "shifted": "։", "caps": "։", "width": 1.1 },
+          { "type": "return", "width": 2.1 }
+        ]
+      ]
+    },
+    "english": {
+      "spaceLabel": "space",
+      "rows": [
+        ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+        ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+        [
+          { "type": "shift", "width": 1.5 },
+          "z", "x", "c", "v", "b", "n", "m",
+          { "type": "delete", "width": 1.5 }
+        ],
+        [
+          { "type": "page", "to": "symbols", "label": "123", "width": 1.2 },
+          { "type": "page", "to": "armenian", "label": "Հայ", "width": 1.2 },
+          { "type": "globe", "width": 1 },
+          { "type": "space", "flex": true },
+          { "output": ".", "shifted": ".", "caps": ".", "width": 1 },
+          { "type": "return", "width": 1.9 }
+        ]
+      ]
+    },
+    "symbols": {
+      "spaceLabel": "բացատ",
+      "rows": [
+        ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+        ["-", "/", ":", ";", "(", ")", "֏", "&", "@", "\""],
+        ["՝", "՞", "՜", "՛", "«", "»", "․", "֊", "…", "—"],
+        [
+          { "type": "page", "to": "symbols2", "label": "#+=", "width": 1.5 },
+          { "output": ",", "shifted": ",", "caps": ",", "width": 1.4 },
+          { "output": ".", "shifted": ".", "caps": ".", "width": 1.4 },
+          { "output": "?", "shifted": "?", "caps": "?", "width": 1.4 },
+          { "output": "!", "shifted": "!", "caps": "!", "width": 1.4 },
+          { "output": "'", "shifted": "'", "caps": "'", "width": 1.4 },
+          { "type": "delete", "width": 1.5 }
+        ],
+        [
+          { "type": "page", "to": "@letters", "label": "@letters", "width": 1.6 },
+          { "type": "globe", "width": 1 },
+          { "type": "space", "flex": true },
+          { "output": "։", "shifted": "։", "caps": "։", "width": 1 },
+          { "type": "return", "width": 1.9 }
+        ]
+      ]
+    },
+    "symbols2": {
+      "spaceLabel": "բացատ",
+      "rows": [
+        ["[", "]", "{", "}", "#", "%", "^", "*", "+", "="],
+        ["_", "\\", "|", "~", "<", ">", "$", "€", "£", "•"],
+        ["՚", "ՙ", "՟", "°", "§", "¶", "¢", "¥", "©", "™"],
+        [
+          { "type": "page", "to": "symbols", "label": "123", "width": 1.5 },
+          { "output": ",", "shifted": ",", "caps": ",", "width": 1.4 },
+          { "output": ".", "shifted": ".", "caps": ".", "width": 1.4 },
+          { "output": "?", "shifted": "?", "caps": "?", "width": 1.4 },
+          { "output": "!", "shifted": "!", "caps": "!", "width": 1.4 },
+          { "output": "'", "shifted": "'", "caps": "'", "width": 1.4 },
+          { "type": "delete", "width": 1.5 }
+        ],
+        [
+          { "type": "page", "to": "@letters", "label": "@letters", "width": 1.6 },
+          { "type": "globe", "width": 1 },
+          { "type": "space", "flex": true },
+          { "output": "։", "shifted": "։", "caps": "։", "width": 1 },
+          { "type": "return", "width": 1.9 }
+        ]
+      ]
+    }
+  }
+}
