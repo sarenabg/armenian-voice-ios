@@ -1,3 +1,5 @@
+// Debug only, so a released app cannot contain fake speech.
+#if DEBUG
 import Foundation
 
 /// Streams a fixed Eastern Armenian script, paced by the audio it receives.
@@ -111,3 +113,4 @@ struct MockSpeechProvider: SpeechProvider {
         return index
     }
 }
+#endif

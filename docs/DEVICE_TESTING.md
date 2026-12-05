@@ -9,13 +9,16 @@ these on a real iPhone before publishing.
 App ── App Attest proof ──► Azure Function ── server key ──► ElevenLabs or Gemini
 App ◄───────────────────── single-use token ◄──────────────
 App ── audio over WebSocket, using the token ─────────────► ElevenLabs or Gemini
+
+App ── App Attest proof ──► Azure Function ── 24-hour device pass ──► Keyboard
+Keyboard ── pass ─────────► Azure Function ── single-use token ─────► Keyboard
+Keyboard ── audio over WebSocket, using the token ──────────────────► ElevenLabs or Gemini
 ```
 
-The service refuses every token request until all of these are in place:
-
-- `TokenService/certs/Apple_App_Attestation_Root_CA.pem`
-- the `elevenlabs-api-key` secret in Key Vault
-- the `gemini-api-key` secret in Key Vault, for the fallback
+The service refuses token requests until the Apple certificate is in
+`TokenService/certs/Apple_App_Attestation_Root_CA.pem`. Each provider also needs its Key Vault
+secret: `elevenlabs-api-key` for the primary and `gemini-api-key` for the fallback. If the primary
+secret is missing, dictation fails over to Gemini.
 
 Limits are 200 tokens per device per day and 3,000 per day overall. Change them with the
 `DEVICE_DAILY_LIMIT` and `GLOBAL_DAILY_LIMIT` app settings.
@@ -31,7 +34,9 @@ Limits are 200 tokens per device per day and 3,000 per day overall. Change them 
 - [ ] Install, finish onboarding, and allow the microphone.
 - [ ] Add the keyboard and turn on Full Access.
 - [ ] Type Armenian in Notes and in Messages.
-- [ ] Tap the voice button with voice mode off. The app opens. Return with `◀`, and dictation starts.
+- [ ] Open the app once, then tap the voice button in Notes. Dictation starts with no app switch.
+- [ ] Remove Full Access or the microphone permission. The keyboard explains what is needed.
+- [ ] If in-keyboard capture is blocked, the app opens. Return with `◀`, and dictation starts.
 - [ ] Speak two sentences. The preview updates, and the final text appears once.
 - [ ] Say a number such as «երկու հազար քսանվեց». It appears as `2026`.
 - [ ] Say an English name inside an Armenian sentence. It stays in the text.

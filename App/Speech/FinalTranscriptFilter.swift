@@ -17,28 +17,34 @@ enum FinalTranscriptFilter {
 }
 
 enum ScriptCheck {
-    /// True for a transcript that is mostly Latin when Armenian was expected.
+    /// True when a final that should be Armenian came back mostly in another alphabet.
     ///
-    /// One Latin word alone ("OK", "iPhone") passes, and so do names inside Armenian text.
+    /// Dictation is Armenian only. One Latin word alone ("OK", "iPhone") and English words or
+    /// names inside Armenian text still pass. Text that is mainly Russian never does.
     static func isWrongAlphabet(_ text: String) -> Bool {
         var armenian = 0
+        var cyrillic = 0
         var latin = 0
         for scalar in text.unicodeScalars {
             if isArmenianLetter(scalar) {
                 armenian += 1
+            } else if isCyrillicLetter(scalar) {
+                cyrillic += 1
             } else if isLatinLetter(scalar) {
                 latin += 1
             }
         }
+        if cyrillic > armenian { return true }
         guard latin > 0 else { return false }
 
         let latinWords = text.split(whereSeparator: \.isWhitespace).filter { word in
             word.unicodeScalars.contains(where: isLatinLetter)
-                && !word.unicodeScalars.contains(where: isArmenianLetter)
-        }.count
-
-        if armenian == 0 { return latinWords >= 2 }
-        return Double(latin) / Double(armenian + latin) > 0.7 && latinWords >= 4
+                && !word.unicodeScalars.contains { isArmenianLetter($0) || isCyrillicLetter($0) }
+        }
+        let native = armenian + cyrillic
+        return native == 0
+            ? latinWords.count >= 2
+            : Double(latin) / Double(native + latin) > 0.7 && latinWords.count >= 4
     }
 
     private static func isArmenianLetter(_ scalar: Unicode.Scalar) -> Bool {
@@ -46,6 +52,10 @@ enum ScriptCheck {
         case 0x0531...0x0556, 0x0561...0x0587, 0xFB13...0xFB17: return true
         default: return false
         }
+    }
+
+    private static func isCyrillicLetter(_ scalar: Unicode.Scalar) -> Bool {
+        (0x0400...0x04FF).contains(scalar.value)
     }
 
     private static func isLatinLetter(_ scalar: Unicode.Scalar) -> Bool {

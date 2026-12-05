@@ -79,10 +79,21 @@ az functionapp config appsettings set -n "$FUNCTION_APP" -g "$RESOURCE_GROUP" -o
   "TABLE_ACCOUNT_NAME=$STORAGE" \
   "DEVICE_DAILY_LIMIT=200" \
   "GLOBAL_DAILY_LIMIT=3000" \
+  "NETWORK_DAILY_LIMIT=1000" \
+  "NEW_DEVICES_PER_NETWORK=10" \
+  "NEW_DEVICES_DAILY=300" \
   "ALLOW_APP_ATTEST_DEVELOPMENT=false" \
   "CHALLENGE_SECRET=@Microsoft.KeyVault(SecretUri=${VAULT_URI}secrets/challenge-secret/)" \
   "ELEVENLABS_API_KEY=@Microsoft.KeyVault(SecretUri=${VAULT_URI}secrets/elevenlabs-api-key/)" \
   "GEMINI_API_KEY=@Microsoft.KeyVault(SecretUri=${VAULT_URI}secrets/gemini-api-key/)"
+
+echo "Security settings"
+az functionapp update -n "$FUNCTION_APP" -g "$RESOURCE_GROUP" --set httpsOnly=true -o none
+for policy in scm ftp; do
+  az resource update -g "$RESOURCE_GROUP" -n "$FUNCTION_APP/basicPublishingCredentialsPolicies/$policy" \
+    --resource-type Microsoft.Web/sites/basicPublishingCredentialsPolicies \
+    --set properties.allow=false -o none
+done
 
 echo "Package"
 mkdir -p "$WORK_DIR/package"

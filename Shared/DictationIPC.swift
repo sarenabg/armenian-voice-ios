@@ -22,6 +22,27 @@ struct DictationCommand: Codable, Equatable {
     }
 }
 
+/// Written only by the keyboard, just before it opens the app to turn on voice mode.
+/// The app starts the microphone only for a link that matches it, so a link opened by
+/// another app or a web page can never turn the microphone on.
+struct DictationOpenRequest: Codable, Equatable {
+    let id: UUID
+    let sentAt: Date
+
+    /// Long enough for a cold launch of the app. The ID is what proves the tap.
+    static let maxAge: TimeInterval = 30
+    /// How long the app offers voice mode after the keyboard asked the user to open it.
+    static let voiceModeOfferAge: TimeInterval = 120
+
+    func authorizes(_ requestID: UUID, now: Date = Date()) -> Bool {
+        id == requestID && abs(now.timeIntervalSince(sentAt)) <= Self.maxAge
+    }
+
+    func isRecent(now: Date = Date()) -> Bool {
+        abs(now.timeIntervalSince(sentAt)) <= Self.voiceModeOfferAge
+    }
+}
+
 enum DictationPhase: String, Codable {
     case idle, connecting, recording, finalizing, finished, failed
 }
@@ -84,6 +105,7 @@ struct SharedChannel {
         case command = "command.json"
         case hostState = "host-state.json"
         case keyboardStatus = "keyboard-status.json"
+        case openRequest = "open-request.json"
     }
 
     let directory: URL

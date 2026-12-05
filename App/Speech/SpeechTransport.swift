@@ -8,7 +8,7 @@ enum SpeechService: String, Codable, Sendable {
 }
 
 /// A short-lived credential for one speech session. It stays in memory and is never written
-/// to disk or to the App Group, so the keyboard extension cannot see it.
+/// to disk or to the App Group.
 struct SpeechToken: Sendable, Equatable {
     let value: String
     let expiresAt: Date?
@@ -71,10 +71,20 @@ final class URLSessionSpeechSocket: SpeechSocket, @unchecked Sendable {
     func receive() async throws -> String {
         let task = self.task
         // Gemini sends JSON in binary frames, so both frame types are decoded.
-        let message = try await withTaskCancellationHandler {
-            try await task.receive()
-        } onCancel: {
-            task.cancel(with: .goingAway, reason: nil)
+        let message: URLSessionWebSocketTask.Message
+        do {
+            message = try await withTaskCancellationHandler {
+                try await task.receive()
+            } onCancel: {
+                task.cancel(with: .goingAway, reason: nil)
+            }
+        } catch {
+            let code = (error as NSError).code
+            if code != NSURLErrorCancelled {
+                let reason = task.closeReason.map { String(decoding: $0, as: UTF8.self) } ?? ""
+                SpeechDiagnostics.record("socket closed code=\(task.closeCode.rawValue) error=\(code) reason=\(reason)")
+            }
+            throw error
         }
         switch message {
         case .string(let text):

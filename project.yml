@@ -46,7 +46,7 @@ targets:
       properties:
         ITSAppUsesNonExemptEncryption: false
         SpeechTokenServiceURL: $(SPEECH_TOKEN_SERVICE_URL)
-        CFBundleDisplayName: Armenian Voice
+        CFBundleDisplayName: Armenian Voice Typing
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: hy
@@ -59,7 +59,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         UIBackgroundModes:
           - audio
-        NSMicrophoneUsageDescription: Armenian Voice-ը խոսափողն օգտագործում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։
+        NSMicrophoneUsageDescription: Armenian Voice Typing-ը խոսափողն օգտագործում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։
         CFBundleURLTypes:
           - CFBundleURLName: com.sarenabgaryan.armenianvoice
             CFBundleURLSchemes:
@@ -70,6 +70,10 @@ targets:
     sources:
       - path: Keyboard
       - path: Shared
+      - path: App/Speech
+        excludes:
+          - AppAttestTokenProvider.swift
+          - MockSpeechProvider.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sarenabgaryan.armenianvoice.keyboard
@@ -82,7 +86,9 @@ targets:
       path: Keyboard/Info.plist
       properties:
         ITSAppUsesNonExemptEncryption: false
-        CFBundleDisplayName: Հայերեն Ձայն
+        SpeechTokenServiceURL: $(SPEECH_TOKEN_SERVICE_URL)
+        NSMicrophoneUsageDescription: Armenian Voice Typing-ը խոսափողն օգտագործում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։
+        CFBundleDisplayName: Armenian Voice Typing
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -105,7 +111,30 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sarenabgaryan.armenianvoice.tests
         GENERATE_INFOPLIST_FILE: YES
+  # Real-device startup timing only. It is in its own scheme so normal test runs skip it.
+  ArmenianVoiceUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: ArmenianVoice
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sarenabgaryan.armenianvoice.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ArmenianVoice
 schemes:
+  StartupTiming:
+    build:
+      targets:
+        ArmenianVoice: all
+        ArmenianVoiceKeyboard: all
+        ArmenianVoiceUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - ArmenianVoiceUITests
   ArmenianVoice:
     build:
       targets:

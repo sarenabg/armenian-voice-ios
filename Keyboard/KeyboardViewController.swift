@@ -11,32 +11,30 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private enum Metrics {
-        static let portraitBar: CGFloat = 46
+        static let portraitBar: CGFloat = 40
         static let landscapeBar: CGFloat = 36
-        static let portraitRow: CGFloat = 45
+        // The same 42-point row spacing as Apple's Armenian keyboard.
+        static let portraitRow: CGFloat = 36
         static let landscapeRow: CGFloat = 33
-        static let portraitGap: CGFloat = 10
+        static let portraitGap: CGFloat = 6
         static let landscapeGap: CGFloat = 5
     }
 
     private static let lettersPageKey = "keyboard.lettersPage"
-
-    /// Lets the mic jump to the containing app to turn on voice mode. App Store Guideline
-    /// 4.4.1 restricts keyboards launching apps, so see `docs/HANDOFF.md` before shipping.
-    /// With `false`, the keyboard asks the user to open the app instead.
-    private static let opensContainingApp = true
 
     private let bar = DictationBarView()
     private let panel = DictationPanelView()
     private let keyboardView = KeyboardView()
     private let dictation = DictationClient()
     private let haptics = UIImpactFeedbackGenerator(style: .light)
+    private let suggester = WordSuggester()
 
     private var layoutFile: KeyboardLayoutFile?
     private var pageID = "armenian"
     private var lettersPageID = "armenian"
     private var shift = ShiftState.off
     private var lastShiftTap = Date.distantPast
+    private var usesSmallLetters = false
     private var lastSpaceTap = Date.distantPast
     private var deleteTimer: Timer?
     private var deleteCount = 0
@@ -116,11 +114,7 @@ final class KeyboardViewController: UIInputViewController {
         panel.onAction = { [weak self] in
             guard let self else { return }
             self.playFeedback()
-            if self.dictation.state == .needsFullAccess, !self.hasFullAccess {
-                self.openSettings()
-            } else {
-                self.dictation.primaryAction()
-            }
+            self.dictation.primaryAction()
         }
 
         keyboardView.globeButton.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
@@ -133,21 +127,42 @@ final class KeyboardViewController: UIInputViewController {
             self?.playFeedback()
             self?.dictation.primaryAction()
         }
+        bar.onSuggestionTap = { [weak self] word in
+            self?.playFeedback()
+            self?.acceptSuggestion(word)
+        }
 
         dictation.textTarget = { [weak self] in
             guard let self else { return NoTextTarget() }
             return ProxyTextTarget(proxy: self.textDocumentProxy)
         }
         dictation.hasFullAccess = { [weak self] in self?.hasFullAccess ?? false }
+        dictation.captureHost = { [weak self] in self?.view }
+        // App Review Guideline 4.4.1: a keyboard must not launch other apps, so a device build
+        // never does. The Simulator keeps this path for automated tests.
+        #if targetEnvironment(simulator)
         dictation.openContainingApp = { [weak self] url, completion in
-            guard let self, Self.opensContainingApp else {
+            guard let self else {
                 completion(false)
                 return
             }
             self.open(url, completion: completion)
         }
+        #else
+        dictation.openContainingApp = { _, completion in completion(false) }
+        #endif
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(hostDidEnterBackground),
+            name: .NSExtensionHostDidEnterBackground,
+            object: nil
+        )
+        dictation.onAudioLevel = { [weak self] level in
+            self?.panel.setAudioLevel(level)
+        }
         dictation.onStateChange = { [weak self] state in
             self?.renderDictation(state)
+            self?.announce(state)
         }
 
         registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitVerticalSizeClass.self]) {
@@ -163,7 +178,9 @@ final class KeyboardViewController: UIInputViewController {
         dictation.activate()
         reportStatus()
         applyAppearance()
+        usesSmallLetters = DictationSettings.load().punctuation == .light
         updateAutoShift()
+        refreshSuggestions()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -172,6 +189,13 @@ final class KeyboardViewController: UIInputViewController {
         // needsInputModeSwitchKey is reliable only once the view is on screen.
         if renderedGlobe != needsInputModeSwitchKey { reloadPage() }
         dictation.resumePendingStart()
+    }
+
+    /// The keyboard may not disappear when its host app leaves the screen, and the microphone
+    /// must never keep running behind the user.
+    @objc private func hostDidEnterBackground() {
+        SpeechDiagnostics.record("host app left, dictation stopped")
+        dictation.deactivate()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -189,11 +213,13 @@ final class KeyboardViewController: UIInputViewController {
         super.textDidChange(textInput)
         applyAppearance()
         updateAutoShift()
+        refreshSuggestions()
     }
 
     override func selectionDidChange(_ textInput: UITextInput?) {
         super.selectionDidChange(textInput)
         updateAutoShift()
+        refreshSuggestions()
     }
 
     // MARK: - Appearance
@@ -227,6 +253,10 @@ final class KeyboardViewController: UIInputViewController {
         let showsPanel = state != .idle
         keyboardView.isUserInteractionEnabled = !showsPanel
         bar.isUserInteractionEnabled = !showsPanel
+        // VoiceOver must reach only what is on screen: the keys or the panel, never both.
+        keyboardView.accessibilityElementsHidden = showsPanel
+        bar.accessibilityElementsHidden = showsPanel
+        panel.accessibilityElementsHidden = !showsPanel
         if showsPanel { stopDeleteRepeat() }
         if showsPanel { panel.isHidden = false }
 
@@ -247,13 +277,19 @@ final class KeyboardViewController: UIInputViewController {
         }
     }
 
-    private func openSettings() {
-        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
-        open(url) { _ in }
+    /// Tells VoiceOver how a dictation ended. Nothing is spoken while the microphone is
+    /// listening, because the spoken words would be picked up as dictation.
+    private func announce(_ state: DictationClient.UIState) {
+        switch state {
+        case .finished, .error, .needsApp, .needsConsent, .needsFullAccess:
+            UIAccessibility.post(notification: .announcement, argument: panel.statusText)
+        case .idle, .connecting, .recording, .finalizing, .editing:
+            break
+        }
     }
 
-    /// iOS supports `NSExtensionContext.open` only for some extension types, so this walks
-    /// the responder chain first. See the App Store note in `docs/HANDOFF.md`.
+    #if targetEnvironment(simulator)
+    /// Test-only. This undocumented path is not compiled into device builds.
     private func open(_ url: URL, completion: @escaping (Bool) -> Void) {
         var responder: UIResponder? = self
         while let current = responder {
@@ -263,12 +299,9 @@ final class KeyboardViewController: UIInputViewController {
             }
             responder = current.next
         }
-        guard let context = extensionContext else {
-            completion(false)
-            return
-        }
-        context.open(url, completionHandler: completion)
+        completion(false)
     }
+    #endif
 
     private func reloadPage() {
         guard let page = layoutFile?.pages[pageID] else { return }
@@ -368,6 +401,41 @@ final class KeyboardViewController: UIInputViewController {
         case .shift, .globe:
             break
         }
+        refreshSuggestions()
+    }
+
+    // MARK: - Suggestions
+
+    private var allowsSuggestions: Bool {
+        guard textDocumentProxy.autocorrectionType != .no,
+              textDocumentProxy.selectedText?.isEmpty ?? true,
+              textDocumentProxy.documentContextAfterInput?.first?.isLetter != true
+        else { return false }
+        switch textDocumentProxy.keyboardType ?? .default {
+        case .default, .asciiCapable, .webSearch, .twitter: return true
+        default: return false
+        }
+    }
+
+    private func refreshSuggestions() {
+        guard allowsSuggestions else {
+            bar.setSuggestions([])
+            return
+        }
+        let word = WordSuggester.currentWord(before: textDocumentProxy.documentContextBeforeInput)
+        bar.setSuggestions(suggester.suggestions(for: word))
+    }
+
+    private func acceptSuggestion(_ suggestion: String) {
+        let word = WordSuggester.currentWord(before: textDocumentProxy.documentContextBeforeInput)
+        guard !word.isEmpty, suggestion.lowercased().hasPrefix(word.lowercased()) else {
+            refreshSuggestions()
+            return
+        }
+        word.forEach { _ in textDocumentProxy.deleteBackward() }
+        textDocumentProxy.insertText(suggestion + " ")
+        updateAutoShift()
+        refreshSuggestions()
     }
 
     private func insert(output: String, shifted: String, caps: String) {
@@ -447,6 +515,8 @@ final class KeyboardViewController: UIInputViewController {
 
     private var shouldAutoCapitalize: Bool {
         let before = textDocumentProxy.documentContextBeforeInput ?? ""
+        // The Light style writes in small letters, unless the field itself requires capitals.
+        if usesSmallLetters, textDocumentProxy.autocapitalizationType != .allCharacters { return false }
         switch textDocumentProxy.autocapitalizationType ?? .sentences {
         case .none:
             return false
@@ -470,6 +540,7 @@ final class KeyboardViewController: UIInputViewController {
     private func deleteBackward() {
         textDocumentProxy.deleteBackward()
         updateAutoShift()
+        refreshSuggestions()
     }
 
     private func startDeleteRepeat() {

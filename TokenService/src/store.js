@@ -27,11 +27,15 @@ class MemoryStore {
     return true;
   }
 
-  async takeGlobalSlot(day, limit) {
-    const count = this.usage.get(day) || 0;
-    if (count >= limit) return false;
-    this.usage.set(day, count + 1);
+  async takeDailySlot(name, limit) {
+    const count = this.usage.get(name) || 0;
+    if (!(count < limit)) return false;
+    this.usage.set(name, count + 1);
     return true;
+  }
+
+  async takeGlobalSlot(day, limit) {
+    return this.takeDailySlot(day, limit);
   }
 }
 
@@ -100,23 +104,30 @@ class TableStore {
   }
 
   async takeGlobalSlot(day, limit) {
+    return this.takeDailySlot(day, limit);
+  }
+
+  /** Counts one use of a named daily limit. `name` must be a valid table row key. */
+  async takeDailySlot(name, limit) {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       let entity = null;
       try {
-        entity = await this.client.getEntity('usage', day);
+        entity = await this.client.getEntity('usage', name);
       } catch (error) {
         if (!TableStore.isStatus(error, 404)) throw error;
       }
 
       try {
+        // Written so a limit that is not a number refuses, instead of allowing everything.
         if (!entity) {
-          await this.client.createEntity({ partitionKey: 'usage', rowKey: day, count: 1 });
+          if (!(limit > 0)) return false;
+          await this.client.createEntity({ partitionKey: 'usage', rowKey: name, count: 1 });
           return true;
         }
         const count = Number(entity.count);
-        if (count >= limit) return false;
+        if (!(count < limit)) return false;
         await this.client.updateEntity(
-          { partitionKey: 'usage', rowKey: day, count: count + 1 }, 'Replace', { etag: entity.etag }
+          { partitionKey: 'usage', rowKey: name, count: count + 1 }, 'Replace', { etag: entity.etag }
         );
         return true;
       } catch (error) {

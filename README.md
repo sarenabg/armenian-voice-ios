@@ -49,3 +49,19 @@ to four iPhone letter rows. `և` capitalizes the Eastern way: `Եվ` with Shift,
 No provider key is in the app, the keyboard, the App Group, or this repository. Keys live in
 Azure Key Vault. The app proves itself with Apple App Attest and receives a single-use token for
 each speech session.
+
+## Running your own copy
+
+The project is set up for one developer account and one Azure service. To run your own:
+
+1. Change `DEVELOPMENT_TEAM`, the bundle IDs, and the App Group in `project.yml` and
+   `Shared/AppIdentifiers.swift`, then run `xcodegen generate`.
+2. Edit the names at the top of `TokenService/scripts/deploy.sh` and run it with your own Azure
+   subscription.
+3. Put your ElevenLabs and Gemini keys in the Key Vault the script creates, as the secrets
+   `elevenlabs-api-key` and `gemini-api-key`. Never put them in the app or this repository.
+4. Set `SPEECH_TOKEN_SERVICE_URL` in `project.yml` to your service's address.
+
+## License
+
+MIT. See [LICENSE](LICENSE) and [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).

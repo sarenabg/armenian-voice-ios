@@ -1,5 +1,16 @@
 # Keyboard-to-app dictation handoff
 
+## In-keyboard capture comes first
+
+The keyboard now tries to dictate without leaving the current app. A hidden `WKWebView` in
+`Keyboard/Audio/WebAudioCapture.swift` records through WebKit, and `KeyboardSpeechEngine` streams
+that audio to the speech providers. It needs Full Access, microphone permission granted once in
+the app, the user's voice consent, and a 30-day device pass that the app obtains with App Attest.
+
+The app handoff below is the backup. `DictationClient` uses it when capture is blocked, the pass
+is missing, or a live app session already holds the microphone. Apple may restrict this WebKit
+route or reject it in App Review, so keep the backup working.
+
 ## What Apple's rules require
 
 | Fact | Source |
@@ -46,17 +57,27 @@ on each ".state" Darwin signal            post ".state" Darwin signal
 
 ## When no live session exists
 
-1. The keyboard saves a pending start and opens `armenianvoice://dictate?id=…` through the
-   responder chain, falling back to `extensionContext.open`.
-2. The app starts the live session and shows a screen telling the user how to go back. iOS has
-   no public API to return to the previous app, so the user taps `◀` or swipes the home bar.
-3. When the keyboard reappears within 20 seconds, it starts dictating by itself, so the text
-   lands in the field the user was in.
-4. If the app cannot be opened, the keyboard asks the user to open it themselves.
+On a device, the keyboard never launches the app, because App Review Guideline 4.4.1 forbids it.
 
-**App Review risk.** The responder-chain call is undocumented and conflicts with Guideline
-4.4.1. It works on the Simulator and has not been tested on a device or in review. To remove
-it, set `KeyboardViewController.opensContainingApp` to `false`.
+1. The keyboard writes a short-lived request to `open-request.json` and asks the user to open
+   the app.
+2. Opening the app renews a missing or old pass, which is enough in most cases.
+3. If the keyboard holds a valid pass and still could not record, Home offers a button that
+   turns on voice mode for two minutes after the request.
+
+The Simulator has no in-keyboard capture, so only Simulator builds keep the old responder-chain
+launch for automated tests. That code is not compiled into device builds.
+
+## Before App Store submission
+
+- Privacy policy URL: `https://armenian-voice.agenticfi.wtf/privacy`.
+  Support URL: `https://armenian-voice.agenticfi.wtf/support`.
+  Both are in `Website/` and hosted by the Static Web App `swa-armenian-voice`, separate from the
+  main AgenticFi site. Rebuild with `node Website/build.js <folder>` after any policy change.
+- Declare audio, other user content, and device ID in App Privacy, all for app functionality,
+  not linked to identity, and not used for tracking.
+- Hidden WebKit capture remains a review risk. If Apple rejects it, the app's voice mode is the
+  fallback.
 
 ## Provider requirement
 

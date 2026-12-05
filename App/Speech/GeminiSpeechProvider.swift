@@ -89,8 +89,14 @@ struct GeminiSpeechProvider: SpeechProvider {
 
         do {
             try await socket.send(Self.setupMessage(languageCode: configuration.languageCode))
+            SpeechDiagnostics.mark("Gemini socket open, setup sent")
             let first = parseSpeechJSON(try await socket.receive()) ?? [:]
-            guard first["setupComplete"] != nil, first["error"] == nil else { throw connectError }
+            SpeechDiagnostics.mark("Gemini setup answered")
+            guard first["setupComplete"] != nil, first["error"] == nil else {
+                let detail = (first["error"] as? [String: Any])?["message"] as? String ?? "no setupComplete"
+                SpeechDiagnostics.record("Gemini setup rejected: \(detail)")
+                throw connectError
+            }
         } catch {
             throw mapSpeechError(error, to: connectError)
         }

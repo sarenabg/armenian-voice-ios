@@ -1,6 +1,7 @@
 import CryptoKit
 import DeviceCheck
 import Foundation
+import OSLog
 import Security
 
 /// The device's App Attest functions, separated so tests can run without a real device.
@@ -116,6 +117,41 @@ actor AppAttestTokenProvider: SpeechTokenProvider {
         }
     }
 
+    /// Proves this device with App Attest and returns a pass the keyboard can use by itself.
+    func keyboardPass() async throws -> KeyboardPass {
+        do {
+            return try await requestKeyboardPass(keyID: attestedKey())
+        } catch SpeechTokenError.rejected(let status, let code)
+            where status == 401 && (code == "unknown_device" || code == "assertion_rejected") {
+            keys.clear()
+            return try await requestKeyboardPass(keyID: attestedKey())
+        }
+    }
+
+    private func requestKeyboardPass(keyID: String) async throws -> KeyboardPass {
+        let challenge = try await fetchChallenge()
+        let clientData = try JSONSerialization.data(
+            withJSONObject: ["challenge": challenge, "service": "keyboardPass"],
+            options: [.sortedKeys]
+        )
+        let hash = Data(SHA256.hash(data: clientData))
+        let assertion: Data
+        do {
+            assertion = try await device.generateAssertion(keyID, clientDataHash: hash)
+        } catch let error as DCError where error.code == .invalidKey {
+            throw SpeechTokenError.rejected(status: 401, code: "unknown_device")
+        }
+        let response: PassResponse = try await post("v1/keyboard-pass", body: [
+            "keyId": keyID,
+            "assertion": assertion.base64EncodedString(),
+            "clientData": clientData.base64EncodedString()
+        ])
+        guard let expiresAt = ISO8601DateFormatter.fractional.date(from: response.expiresAt) else {
+            throw SpeechTokenError.invalidResponse
+        }
+        return KeyboardPass(value: response.pass, expiresAt: expiresAt)
+    }
+
     private func attestedKey() async throws -> String {
         guard device.isSupported else { throw SpeechTokenError.attestationUnsupported }
         if let saved = keys.load() { return saved }
@@ -191,6 +227,7 @@ actor AppAttestTokenProvider: SpeechTokenProvider {
     private struct ChallengeResponse: Decodable { let challenge: String }
     private struct AttestResponse: Decodable { let ok: Bool }
     private struct TokenResponse: Decodable { let token: String; let expiresAt: String? }
+    private struct PassResponse: Decodable { let pass: String; let expiresAt: String }
     private struct ErrorResponse: Decodable { let error: String }
 }
 
@@ -210,10 +247,17 @@ struct SpeechBackend: Sendable {
     let fallback: GeminiSpeechProvider
 
     static let shared: SpeechBackend? = {
-        guard SystemAppAttestDevice().isSupported,
-              let value = Bundle.main.object(forInfoDictionaryKey: "SpeechTokenServiceURL") as? String,
+        let log = Logger(subsystem: "com.sarenabgaryan.armenianvoice", category: "speech")
+        guard SystemAppAttestDevice().isSupported else {
+            log.error("Speech backend unavailable: App Attest is not supported")
+            return nil
+        }
+        guard let value = Bundle.main.object(forInfoDictionaryKey: "SpeechTokenServiceURL") as? String,
               let url = URL(string: value), url.scheme == "https"
-        else { return nil }
+        else {
+            log.error("Speech backend unavailable: token service URL is missing or invalid")
+            return nil
+        }
         let tokens = AppAttestTokenProvider(baseURL: url)
         let sockets = URLSessionSpeechSocketFactory()
         return SpeechBackend(

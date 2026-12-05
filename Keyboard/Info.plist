@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Հայերեն Ձայն</string>
+	<string>Armenian Voice Typing</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -40,5 +40,9 @@
 		<key>NSExtensionPrincipalClass</key>
 		<string>$(PRODUCT_MODULE_NAME).KeyboardViewController</string>
 	</dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Armenian Voice Typing-ը խոսափողն օգտագործում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։</string>
+	<key>SpeechTokenServiceURL</key>
+	<string>$(SPEECH_TOKEN_SERVICE_URL)</string>
 </dict>
 </plist>

@@ -69,7 +69,7 @@ final class KeyboardView: UIView {
         guard !rows.isEmpty else { return }
 
         let horizontalGap: CGFloat = isCompact ? 5 : 5
-        let verticalGap: CGFloat = isCompact ? 5 : 10
+        let verticalGap: CGFloat = isCompact ? 5 : 6
         let insets = safeAreaInsets
         let side = 3 + insets.left
         let contentWidth = bounds.width - insets.left - insets.right - 6

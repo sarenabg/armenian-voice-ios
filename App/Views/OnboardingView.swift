@@ -2,7 +2,7 @@ import AVFoundation
 import SwiftUI
 
 enum OnboardingStep: Int, CaseIterable {
-    case welcome, keyboardSettings, microphone, howItWorks
+    case welcome, voiceConsent, keyboardSettings, microphone, howItWorks
 }
 
 /// The first-run flow. The step is saved, so a trip to Settings, or a relaunch, resumes here.
@@ -48,15 +48,13 @@ struct OnboardingView: View {
             }
             .accessibilityLabel("Հետ")
 
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Brand.line)
+            HStack(spacing: 6) {
+                ForEach(1..<OnboardingStep.allCases.count, id: \.self) { index in
                     Capsule()
-                        .fill(Color.accentColor)
-                        .frame(width: proxy.size.width * progress)
+                        .fill(index <= step.rawValue ? Color.accentColor : Brand.line)
+                        .frame(height: 5)
                 }
             }
-            .frame(height: 4)
             .accessibilityElement()
             .accessibilityLabel("Քայլ \(step.rawValue + 1), \(OnboardingStep.allCases.count)-ից")
 
@@ -66,15 +64,19 @@ struct OnboardingView: View {
         .padding(.top, 4)
     }
 
-    private var progress: CGFloat {
-        CGFloat(step.rawValue) / CGFloat(OnboardingStep.allCases.count - 1)
-    }
-
     @ViewBuilder
     private var screen: some View {
         switch step {
         case .welcome:
             WelcomeScreen { advance() }
+        case .voiceConsent:
+            VoiceConsentScreen(
+                onAgree: {
+                    VoiceConsent.grant()
+                    advance()
+                },
+                onNotNow: { advance() }
+            )
         case .keyboardSettings:
             KeyboardSettingsScreen(
                 onOpenSettings: {
@@ -165,19 +167,19 @@ private struct StepNumber: View {
 
     var body: some View {
         Text("\(number)")
-            .font(.system(size: 13, weight: .bold))
-            .foregroundStyle(Brand.paper)
-            .frame(width: 28, height: 28)
-            .background(Color.accentColor, in: Circle())
+            .font(.system(size: 14, weight: .bold))
+            .foregroundStyle(Color.accentColor)
+            .frame(width: 30, height: 30)
+            .background(Color.accentColor.opacity(0.13), in: Circle())
     }
 }
 
 /// How to dictate, in three steps. Onboarding and Home both show it.
 struct HowToSteps: View {
     private let steps = [
-        ("Ընտրեք ստեղնաշարը", "Ցանկացած հավելվածում պահեք 🌐 կոճակը և ընտրեք «Հայերեն Ձայն»-ը։"),
-        ("Սեղմեք խոսափողը", "Եթե ձայնային ռեժիմն անջատված է, կբացվի այս հավելվածը։ Վերադարձեք, և թելադրումը կսկսվի ինքնաբերաբար։"),
-        ("Խոսեք և սեղմեք ✓", "Տեքստը կհայտնվի այնտեղ, որտեղ գրում եք։")
+        ("Ընտրեք ստեղնաշարը", "Ցանկացած հավելվածում պահեք 🌐 կոճակը և ընտրեք «Armenian Voice Typing»-ը։"),
+        ("Սեղմեք «Խոսել»", "Խոսեք բնական ձևով, առանց հավելվածից դուրս գալու։"),
+        ("Ավարտեք ✓ կոճակով", "Տեքստը կհայտնվի այնտեղ, որտեղ գրում եք։")
     ]
 
     var body: some View {
@@ -207,42 +209,70 @@ private struct WelcomeScreen: View {
     let onNext: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Spacer(minLength: 24)
-            WaveformMark(barCount: 11, height: 64)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.bottom, 28)
-            Text("Խոսեք հայերեն։\nՏեքստը \(Text("կգրվի").italic()) ինքն իրեն։")
-                .font(.brandHero)
-                .tracking(-0.6)
-                .foregroundStyle(Brand.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.bottom, 14)
-            Text("Ձայնային ստեղնաշար՝ ցանկացած հավելվածի համար։")
-                .font(.system(size: 18))
-                .foregroundStyle(Brand.muted)
-                .padding(.bottom, 26)
+        OnboardingScaffold {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .center) {
+                    BrandLogo(size: 68)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 68 * 0.2237, style: .continuous)
+                                .strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                        )
+                    Spacer()
+                    WaveformMark(color: Brand.apricot, barCount: 9, height: 42)
+                }
+                .padding(.bottom, 22)
+                Text("Խոսեք հայերեն։\nՏեքստը կգրվի ինքն իրեն։")
+                    .font(.brandHero)
+                    .foregroundStyle(Brand.cream)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Ձայնային ստեղնաշար՝ ցանկացած հավելվածի համար։")
+                    .font(.system(size: 17))
+                    .foregroundStyle(Brand.cream.opacity(0.86))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .brandPanel(padding: 24)
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("ԴՈՒՔ ԱՍՈՒՄ ԵՔ").font(.system(size: 11, weight: .bold)).foregroundStyle(Brand.muted)
+                Text("Դուք ասում եք")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Brand.muted)
                 Text("ըը բարև, վաղը ժամը երեքին, չէ, չորսին կհանդիպենք")
                     .font(.system(size: 16))
                     .foregroundStyle(Brand.muted)
-                Divider().overlay(Brand.line)
-                Text("ԳՐՎՈՒՄ Է").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.accentColor)
+                Divider().overlay(Brand.line).padding(.vertical, 2)
+                Text("Գրվում է")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
                 Text("Բարև, վաղը ժամը չորսին կհանդիպենք։")
-                    .font(.system(size: 17, weight: .medium))
+                    .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Brand.ink)
             }
-            .brandCard()
-
-            Spacer(minLength: 24)
+            .brandCard(padding: 20)
+        } footer: {
             BrandButton(title: "Սկսել", action: onNext)
         }
-        .frame(maxWidth: 520)
-        .padding(.horizontal, 24)
-        .padding(.bottom, 10)
-        .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Voice permission
+
+private struct VoiceConsentScreen: View {
+    let onAgree: () -> Void
+    let onNotNow: () -> Void
+
+    var body: some View {
+        OnboardingScaffold {
+            OnboardingHeading(
+                title: "Ձեր ձայնի մշակումը",
+                detail: "Որպեսզի ձայնը դառնա տեքստ, ձեր թելադրած ձայնն ուղարկվում է երրորդ կողմի AI ծառայություններին։"
+            )
+            VoiceConsentDetails().brandCard(padding: 18)
+            PrivacyPolicyLink()
+        } footer: {
+            BrandButton(title: "Համաձայն եմ", action: onAgree)
+                .accessibilityIdentifier("voiceConsentAgree")
+            BrandButton(title: "Հիմա ոչ", kind: .quiet, action: onNotNow)
+        }
     }
 }
 
@@ -258,7 +288,7 @@ private struct KeyboardSettingsScreen: View {
             VStack(spacing: 0) {
                 settingsRow(number: 1, title: "Keyboards", trailing: .chevron)
                 Divider().overlay(Brand.line).padding(.leading, 54)
-                settingsRow(number: 2, title: "Հայերեն Ձայն", trailing: .toggle)
+                settingsRow(number: 2, title: "Armenian Voice Typing", trailing: .toggle)
                 Divider().overlay(Brand.line).padding(.leading, 54)
                 settingsRow(number: 3, title: "Allow Full Access", trailing: .toggle)
             }
@@ -267,7 +297,7 @@ private struct KeyboardSettingsScreen: View {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(Brand.line, lineWidth: 1)
             )
-            Text("iOS-ը նախազգուշացում ցույց կտա։ Սեղմեք «Allow»։ Full Access-ը ստեղնաշարը կապում է այս հավելվածի հետ, իսկ ստեղներով գրածը չի պահվում և չի ուղարկվում։")
+            Text("iOS-ը նախազգուշացում ցույց կտա։ Սեղմեք «Allow»։ Full Access-ն անհրաժեշտ է ձայնով գրելու համար։ Ստեղներով գրածը չի պահվում և չի ուղարկվում։")
                 .font(.system(size: 14))
                 .foregroundStyle(Brand.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -315,19 +345,19 @@ private struct MicrophoneScreen: View {
         OnboardingScaffold {
             OnboardingHeading(
                 title: "Թույլատրեք խոսափողը",
-                detail: "iOS-ը ստեղնաշարերին խոսափող չի տրամադրում, ուստի ձայնը գրանցում է այս հավելվածը։"
+                detail: "Խոսափողն օգտագործվում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։"
             )
-            VStack(spacing: 14) {
+            VStack(spacing: 18) {
                 Image(systemName: "mic.fill")
-                    .font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(Brand.paper)
-                    .frame(width: 76, height: 76)
-                    .background(Color.accentColor, in: Circle())
-                WaveformMark(barCount: 15, height: 36)
+                    .font(.system(size: 32, weight: .semibold))
+                    .foregroundStyle(Brand.wine)
+                    .frame(width: 82, height: 82)
+                    .background(Brand.cream, in: Circle())
+                WaveformMark(color: Brand.apricot, barCount: 15, height: 38)
             }
-            .padding(.vertical, 18)
+            .padding(.vertical, 20)
             .frame(maxWidth: .infinity)
-            .brandCard()
+            .brandPanel()
             if host.microphonePermission == .denied {
                 Text("Խոսափողն արգելված է։ Միացրեք այն Կարգավորումներում։")
                     .font(.system(size: 14))

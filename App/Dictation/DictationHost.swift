@@ -43,9 +43,10 @@ final class DictationHost: ObservableObject {
     @Published private(set) var keyboardStatus: KeyboardStatus?
     @Published private(set) var microphonePermission = AVAudioApplication.shared.recordPermission
     @Published private(set) var lastAudioError: String?
-    @Published var simulatePrimaryFailure = false
     /// True after the keyboard opened the app to turn on voice mode.
     @Published var showsSessionReturn = false
+    /// The keyboard could not record by itself, so it asked the user to turn on voice mode here.
+    @Published private(set) var keyboardNeedsVoiceMode = false
 
     /// The mic turns off after this long without a dictation.
     private let idleTimeout: TimeInterval = 5 * 60
@@ -66,6 +67,7 @@ final class DictationHost: ObservableObject {
     private var lastHandledCommandID: UUID?
     private var lastActivity = Date()
     private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
+    private var passRefresh: Task<Void, Never>?
 
     init() {
         let gate = self.gate
@@ -96,6 +98,17 @@ final class DictationHost: ObservableObject {
     func refreshKeyboardStatus() {
         keyboardStatus = channel?.read(KeyboardStatus.self, from: .keyboardStatus)
         microphonePermission = AVAudioApplication.shared.recordPermission
+        // With a missing pass, opening the app is the whole fix, so no extra step is shown.
+        keyboardNeedsVoiceMode = !state.isSessionLive
+            && KeyboardSpeechBackend.shared?.isReady == true
+            && channel?.read(DictationOpenRequest.self, from: .openRequest)?.isRecent() == true
+    }
+
+    /// Stops voice input at once. Typing keeps working.
+    func withdrawVoiceConsent() {
+        VoiceConsent.revoke()
+        endSession()
+        keyboardNeedsVoiceMode = false
     }
 
     func requestMicrophonePermission() async -> Bool {
@@ -104,10 +117,42 @@ final class DictationHost: ObservableObject {
         return granted
     }
 
+    /// Keeps the keyboard able to dictate by itself, without coming back to the app.
+    func refreshKeyboardPass() {
+        #if !targetEnvironment(simulator)
+        SpeechDiagnostics.recent().suffix(45).forEach { logSpeech("recent: \($0)") }
+        guard passRefresh == nil else { return }
+        guard let backend = SpeechBackend.shared, let keyboard = KeyboardSpeechBackend.shared else {
+            logSpeech("backend unavailable, appAttest=\(SystemAppAttestDevice().isSupported)")
+            return
+        }
+        if let current = keyboard.passes.load(), !current.needsRefresh() {
+            logSpeech("keyboard pass is current")
+            return
+        }
+        passRefresh = Task { [weak self] in
+            do {
+                keyboard.passes.save(try await backend.tokens.keyboardPass())
+                self?.logSpeech("keyboard pass renewed")
+            } catch {
+                self?.logSpeech("keyboard pass failed: \(error)")
+            }
+            self?.passRefresh = nil
+        }
+        #endif
+    }
+
+    private func logSpeech(_ message: String) {
+        #if DEBUG
+        print("[speech] \(message)")
+        #endif
+    }
+
     /// Starts the audio session. On a real device this must happen in the foreground.
     @discardableResult
     func startSession() -> Bool {
         guard !state.isSessionLive else { return true }
+        guard VoiceConsent.isGranted() else { return false }
         #if !targetEnvironment(simulator)
         guard AVAudioApplication.shared.recordPermission == .granted else {
             lastAudioError = "microphone"
@@ -123,6 +168,7 @@ final class DictationHost: ObservableObject {
         lastAudioError = nil
         lastActivity = Date()
         state.isSessionLive = true
+        keyboardNeedsVoiceMode = false
         if let tokens = SpeechBackend.shared?.tokens {
             Task { await tokens.prepare() }
         }
@@ -180,11 +226,15 @@ final class DictationHost: ObservableObject {
     // MARK: - Commands
 
     func handleOpenURL(_ url: URL) {
-        guard AppIdentifiers.requestID(fromDictationURL: url) != nil else { return }
+        // Any app or web page can open this link, so it must match a tap in our keyboard.
+        guard let requestID = AppIdentifiers.requestID(fromDictationURL: url),
+              channel?.read(DictationOpenRequest.self, from: .openRequest)?.authorizes(requestID) == true
+        else { return }
         // The app only turns on voice mode here. The keyboard starts dictating once the user
         // is back in their app, so the text lands in the right field.
         refreshKeyboardStatus()
-        startSession()
+        refreshKeyboardPass()
+        guard startSession() else { return }
         showsSessionReturn = true
     }
 
@@ -197,7 +247,7 @@ final class DictationHost: ObservableObject {
         switch command.kind {
         case .start:
             guard command.isFresh() else { return }
-            guard state.isSessionLive else {
+            guard state.isSessionLive, VoiceConsent.isGranted() else {
                 fail(dictationID: command.dictationID, code: .sessionNotLive)
                 return
             }
@@ -285,14 +335,11 @@ final class DictationHost: ObservableObject {
     }
 
     private func makeRouter() -> SpeechRouter {
-        #if DEBUG
-        if simulatePrimaryFailure || SpeechBackend.shared == nil {
+        // Mock speech exists only in the Simulator, so a real phone can never insert fake text.
+        #if DEBUG && targetEnvironment(simulator)
+        if SpeechBackend.shared == nil {
             let script = MockSpeechProvider.easternArmenianScript
-            let primary = MockSpeechProvider(
-                name: "Mock Primary",
-                script: script,
-                behavior: simulatePrimaryFailure ? .failsAfterWords(5) : .normal
-            )
+            let primary = MockSpeechProvider(name: "Mock Primary", script: script)
             let fallback = MockSpeechProvider(name: "Mock Fallback", script: script)
             return SpeechRouter(primary: primary, fallback: fallback)
         }

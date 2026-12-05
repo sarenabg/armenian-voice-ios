@@ -140,6 +140,11 @@ struct SpeechRouter: Sendable {
         if await !gate.isReady, await !session.inputEnded {
             throw SpeechProviderError.endedBeforeReady(provider: provider.name)
         }
+        // Words the user saw in the preview must not vanish because the provider ended without
+        // making them final. The fallback gets that audio again.
+        if canFailOver, await session.hasUnfinalizedPartial {
+            throw SpeechProviderError.streamFailed(provider: provider.name)
+        }
     }
 }
 
@@ -199,7 +204,10 @@ private actor RouterSession {
     func detachProvider() {
         output?.finish()
         output = nil
+        partial = ""
     }
+
+    var hasUnfinalizedPartial: Bool { !partial.isEmpty }
 
     func setPartial(_ text: String) -> String {
         partial = text

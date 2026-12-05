@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>hy</string>
 	<key>CFBundleDisplayName</key>
-	<string>Armenian Voice</string>
+	<string>Armenian Voice Typing</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -34,7 +34,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Armenian Voice-ը խոսափողն օգտագործում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։</string>
+	<string>Armenian Voice Typing-ը խոսափողն օգտագործում է միայն ձեր թելադրած խոսքը տեքստի վերածելու համար։</string>
 	<key>SpeechTokenServiceURL</key>
 	<string>$(SPEECH_TOKEN_SERVICE_URL)</string>
 	<key>UIApplicationSceneManifest</key>

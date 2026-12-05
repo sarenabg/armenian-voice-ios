@@ -20,6 +20,7 @@ final class LiveTextWriter {
 
     /// `textDocumentProxy` context can lag briefly after an insert, so one mismatch is tolerated.
     private let allowedMismatches = 1
+    private static let minimumDeleteMatch = 6
 
     func begin(contextBefore: String?) {
         rendered = ""
@@ -56,12 +57,28 @@ final class LiveTextWriter {
         }
     }
 
+    /// Swaps finished text for its edited version. If the user moved the cursor or typed,
+    /// the text stays as it is, because a delete could remove their own words.
+    @discardableResult
+    func replaceFinished(with transcript: String, target: LiveTextTarget) -> Bool {
+        guard !transcript.isEmpty, !isDetached, !rendered.isEmpty, isSafeToDelete(target) else { return false }
+        apply(leading + transcript + " ", target: target)
+        return true
+    }
+
     /// Removes what dictation wrote, for the cancel button. If the user edited the field
     /// meanwhile, the text stays, because a delete could remove their own words.
     func discard(target: LiveTextTarget) {
         defer { rendered = "" }
-        guard !isDetached, !rendered.isEmpty, anchorMatches(target) else { return }
+        guard !isDetached, !rendered.isEmpty, isSafeToDelete(target) else { return }
         for _ in 0..<rendered.count { target.deleteBackward() }
+    }
+
+    /// Finished text ends in a space, so a very short match could be any of the user's own
+    /// spaces. Deleting needs a longer match than following along does.
+    private func isSafeToDelete(_ target: LiveTextTarget) -> Bool {
+        guard anchorMatches(target), let context = target.contextBeforeCursor else { return false }
+        return context.count >= min(rendered.count, Self.minimumDeleteMatch)
     }
 
     private func anchorMatches(_ target: LiveTextTarget) -> Bool {
